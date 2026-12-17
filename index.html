@@ -17,8 +17,8 @@
       @keyframes spin { to { transform:rotate(360deg) } }
       @media (prefers-reduced-motion: reduce) { #splash i { animation-duration:12s } }
     </style>
-    <script type="module" crossorigin src="/event-horizon-web/assets/index-CZxUS72T.js"></script>
-    <link rel="stylesheet" crossorigin href="/event-horizon-web/assets/index-D2r5NJDQ.css">
+    <script type="module" crossorigin src="/event-horizon-web/assets/index-bZLv9Igm.js"></script>
+    <link rel="stylesheet" crossorigin href="/event-horizon-web/assets/index-DpA60goo.css">
   </head>
   <body data-mode="title">
     <div id="splash" role="status"><i aria-hidden="true"></i><span>正在弯曲光线</span></div>
@@ -35,32 +35,71 @@
     </section>
 
     <section id="hud" aria-live="off">
-      <div id="years"><b>0.0</b><span>年<br />故乡已过去</span></div>
-      <div id="light"><b>0</b><span>%<br />收集的光</span></div>
+      <div id="leg"></div>
+      <div id="years"><b>0.0</b><span>年<br />故乡树龄</span></div>
+      <div id="light"><b>0</b><span><span id="goal"></span><br />本段采光</span></div>
+      <div id="task"></div>
+      <div id="current"></div>
+      <div id="contract"></div>
       <div id="orbit" aria-hidden="true">
         <em id="rate">时间 ×1</em>
         <div class="track"><i></i><s></s></div>
-        <div class="ends"><span>视界</span><span>深空</span></div>
+        <div class="ends"><span>红线</span><span>紫 · 5</span><span>青 · 2</span><span>蓝 · 1</span></div>
       </div>
-      <div id="hull" role="img" aria-label="翼光三层"><i></i><i></i><i></i></div>
+      <div id="hull" role="img" aria-label="翼光三层"><i></i><i></i><i></i><i></i></div>
     </section>
     <p id="toast" role="status"></p>
 
-    <section id="result" class="dome">
-      <p class="over"></p>
-      <h2></h2>
+    <section id="port" hidden aria-label="故乡与远航">
+      <div class="log">
+        <div class="vista">
+          <canvas id="home" width="2400" height="780" aria-label="故乡的树、渔村和灯塔"></canvas>
+          <div class="letter">
+            <small id="voyage"></small>
+            <h2 id="headline"></h2>
+            <p id="report"></p>
+          </div>
+        </div>
+        <div class="plan">
+          <div id="timeline"></div>
+          <div class="meter"><i></i></div>
+          <p id="story"></p>
+          <details id="journal" hidden><summary>故乡年表</summary><ol></ol></details>
+          <div id="routes">
+            <fieldset id="systems"><legend>星域</legend></fieldset>
+            <fieldset id="missions"><legend>委托</legend></fieldset>
+            <fieldset id="ships"><legend>改装</legend></fieldset>
+          </div>
+          <div class="actions">
+            <button id="back">回到星空</button>
+            <button id="again" class="primary" hidden>再次启程</button>
+            <button id="launch" class="primary">开始远航</button>
+            <button id="new" class="primary" hidden>开启新年表</button>
+          </div>
+        </div>
+      </div>
     </section>
-    <section id="after" class="lower">
-      <p></p>
-      <button id="again" type="button">再次启程</button>
-      <small id="best"></small>
+    <section id="choice" hidden aria-label="航行决策">
+      <div class="log">
+        <small id="chapter"></small>
+        <h2 id="decision"></h2>
+        <p id="manifest"></p>
+        <p id="risk"></p>
+        <button id="repair" hidden>消耗本段 120 光 · 修复一层翼光</button>
+        <div class="actions">
+          <button id="cash">带光返航</button>
+          <button id="dive" class="primary">继续深潜</button>
+          <button id="resume" class="primary">继续飞行</button>
+        </div>
+      </div>
     </section>
-
+    <p id="saving" hidden role="alert"></p>
     <nav>
+      <button id="return" hidden>返航</button>
       <button id="sound" type="button" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg></button>
       <button id="pause" type="button" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg></button>
     </nav>
-    <button id="resume" type="button" hidden>继续飞行</button>
+
     <p id="nogl" hidden>这台设备的浏览器没有启用 WebGL 2，无法绘制黑洞。请换用新版 Chrome、Edge 或 Safari，并开启硬件加速。</p>
     <!-- GAME-LOADING-BOOT:START -->
 <style data-game-loading>

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="theme-color" content="#000000" />
+    <meta name="description" content="在实时光线追踪的黑洞边缘采集星烬，赶在故乡老去之前带着光回家。" />
+    <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23050308'/%3E%3Ccircle cx='32' cy='32' r='15' fill='none' stroke='%23ffb35c' stroke-width='5'/%3E%3Cpath d='M4 34q28 9 56 0' stroke='%23ff7a2a' stroke-width='4' fill='none'/%3E%3C/svg%3E" />
+    <title>视界 · Event Horizon</title>
+    <style>
+      html, body { margin:0; height:100%; background:#000; overflow:hidden }
+      #splash { position:fixed; inset:0; z-index:99; display:grid; place-items:center; align-content:center; gap:34px; background:#000; color:#e9c79a; font:300 14px/1.6 "Songti SC","Noto Serif SC",serif; letter-spacing:.5em; transition:opacity 1.4s ease }
+      #splash i { width:132px; height:132px; border-radius:50%; animation:spin 2.6s linear infinite;
+        background:conic-gradient(from 90deg,#ff6a1a00,#ff8a3a 35%,#fff1d8 52%,#ff7a2a 64%,#ff6a1a00); -webkit-mask:radial-gradient(closest-side,#0000 86%,#000 89%,#000 94%,#0000 97%); mask:radial-gradient(closest-side,#0000 86%,#000 89%,#000 94%,#0000 97%) }
+      #splash span { padding-left:.5em }
+      #splash.gone { opacity:0; pointer-events:none }
+      @keyframes spin { to { transform:rotate(360deg) } }
+      @media (prefers-reduced-motion: reduce) { #splash i { animation-duration:12s } }
+    </style>
+    <script type="module" crossorigin src="/event-horizon-web/assets/index--PBKBFrX.js"></script>
+    <link rel="stylesheet" crossorigin href="/event-horizon-web/assets/index-D2r5NJDQ.css">
+  </head>
+  <body data-mode="title">
+    <div id="splash" role="status"><i aria-hidden="true"></i><span>正在弯曲光线</span></div>
+    <canvas id="view" aria-label="黑洞边缘的飞行画面"></canvas>
+
+    <section id="title" class="dome">
+      <h1>视界</h1>
+      <p class="latin">Event Horizon</p>
+    </section>
+    <section id="intro" class="lower">
+      <p>靠近它，光更多。故乡的时间也走得更快。</p>
+      <button id="start" type="button">启程</button>
+      <small id="howto">鼠标、<kbd>WASD</kbd> 或手指拖动，驾驶流萤</small>
+    </section>
+
+    <section id="hud" aria-live="off">
+      <div id="years"><b>0.0</b><span>年<br />故乡已过去</span></div>
+      <div id="light"><b>0</b><span>%<br />收集的光</span></div>
+      <div id="orbit" aria-hidden="true">
+        <em id="rate">时间 ×1</em>
+        <div class="track"><i></i><s></s></div>
+        <div class="ends"><span>视界</span><span>深空</span></div>
+      </div>
+      <div id="hull" role="img" aria-label="翼光三层"><i></i><i></i><i></i></div>
+    </section>
+    <p id="toast" role="status"></p>
+
+    <section id="result" class="dome">
+      <p class="over"></p>
+      <h2></h2>
+    </section>
+    <section id="after" class="lower">
+      <p></p>
+      <button id="again" type="button">再次启程</button>
+      <small id="best"></small>
+    </section>
+
+    <nav>
+      <button id="sound" type="button" aria-label="声音" aria-pressed="true"><svg viewBox="0 0 24 24"><path d="M4 9.5v5h3.5L12 18.5v-13L7.5 9.5z" /><path class="wave" d="M15.5 9a4 4 0 0 1 0 6M18 6.5a7.5 7.5 0 0 1 0 11" /></svg></button>
+      <button id="pause" type="button" aria-label="暂停"><svg viewBox="0 0 24 24"><path d="M9 6v12M15 6v12" /></svg></button>
+    </nav>
+    <button id="resume" type="button" hidden>继续飞行</button>
+    <p id="nogl" hidden>这台设备的浏览器没有启用 WebGL 2，无法绘制黑洞。请换用新版 Chrome、Edge 或 Safari，并开启硬件加速。</p>
+  </body>
+</html>
